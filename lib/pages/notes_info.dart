@@ -26,7 +26,9 @@ class _InfoScreenState extends State<InfoScreen> {
           padding: const EdgeInsets.fromLTRB(22.0, 51.0, 25.0, 42.0),
           child: Row(
             children: [
-              _buildTopButton(Icons.arrow_back_ios_new),
+              _buildTopButton(Icons.arrow_back_ios_new, (){
+                Navigator.pop(context);
+              }),
               const SizedBox(width: 16),
               const Text(
                 'Info',
@@ -166,7 +168,7 @@ class _InfoScreenState extends State<InfoScreen> {
     );
   }
 
-  Widget _buildTopButton(IconData icon) {
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
     return Container(
       width: 48,
       height: 48,
@@ -176,7 +178,7 @@ class _InfoScreenState extends State<InfoScreen> {
       ),
       child: IconButton(
         icon: Icon(icon, color: Colors.white, size: 24),
-        onPressed: () {},
+        onPressed: onPressed,
       ),
     );
   }

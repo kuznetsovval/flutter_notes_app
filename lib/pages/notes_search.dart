@@ -36,30 +36,41 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
         SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(27.0, 51.0, 27.0, 0),
-            child: Container(
-              height: 50,
-              decoration: BoxDecoration(
-                color: const Color(0xFF3B3B3B),
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: TextField(
-                textAlignVertical: TextAlignVertical.center,
-                style: const TextStyle(color: Colors.white),
-                cursorColor: Colors.white,
-                decoration: const InputDecoration(
-                  hintText: 'Search by the keyword...',
-                  hintStyle: TextStyle(color: Color(0xFFCCCCCC)),
-                  contentPadding: EdgeInsets.fromLTRB(38.0, 12.0, 0, 12.0),
-                  border: InputBorder.none,
-                  suffixIconConstraints: BoxConstraints(
-                    minHeight: 50,
-                  ),
-                  suffixIcon: Padding(
-                    padding: EdgeInsets.fromLTRB(0, 0, 20.0, 0),
+            padding: const EdgeInsets.fromLTRB(22.0, 51.0, 27.0, 0),
+            child: Row(
+              children: [
+                _buildTopButton(Icons.arrow_back_ios_new, () {
+                  Navigator.pop(context);
+                }),
+                const SizedBox(width: 16),
+
+                Expanded(
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF3B3B3B),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: TextField(
+                      textAlignVertical: TextAlignVertical.center,
+                      style: const TextStyle(color: Colors.white),
+                      cursorColor: Colors.white,
+                      decoration: const InputDecoration(
+                        hintText: 'Search by the keyword...',
+                        hintStyle: TextStyle(color: Color(0xFFCCCCCC)),
+                        contentPadding: EdgeInsets.fromLTRB(38.0, 12.0, 0, 12.0),
+                        border: InputBorder.none,
+                        suffixIconConstraints: BoxConstraints(
+                          minHeight: 50,
+                        ),
+                        suffixIcon: Padding(
+                          padding: EdgeInsets.fromLTRB(0, 0, 20.0, 0),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -73,6 +84,21 @@ class _SearchScreenState extends State<SearchScreen> {
           : SizedBox(
         height: MediaQuery.of(context).size.height,
         child: content,
+      ),
+    );
+  }
+
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: const Color(0xFF3B3B3B),
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: IconButton(
+        icon: Icon(icon, color: Colors.white, size: 24),
+        onPressed: onPressed,
       ),
     );
   }

@@ -26,7 +26,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           padding: const EdgeInsets.fromLTRB(22.0, 51.0, 25.0, 42.0),
           child: Row(
             children: [
-              _buildTopButton(Icons.arrow_back_ios_new),
+              _buildTopButton(Icons.arrow_back_ios_new, () {
+                Navigator.pop(context);
+              }),
               const SizedBox(width: 16),
               const Text(
                 'Settings',
@@ -38,7 +40,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const Spacer(),
-              _buildTopButton(Icons.info_outline),
+              _buildTopButton(Icons.info_outline, () {
+                Navigator.pushNamed(context, '/settings/info');
+              }),
             ],
           ),
         ),
@@ -122,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildTopButton(IconData icon) {
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
     return Container(
       width: 48,
       height: 48,
@@ -132,7 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       child: IconButton(
         icon: Icon(icon, color: Colors.white, size: 24),
-        onPressed: () {},
+        onPressed: onPressed,
       ),
     );
   }

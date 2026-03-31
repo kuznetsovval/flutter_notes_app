@@ -5,6 +5,7 @@ import 'pages/notes_info.dart';
 import 'pages/notes_search.dart';
 import 'pages/notes_settings.dart';
 import 'pages/notes_trash.dart';
+import 'pages/notes_loading.dart';
 
 void main() {
   runApp(const MyApp());
@@ -21,12 +22,16 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
       ),
-      home: const NotesListScreen(),
-      // home: const NoteDetailScreen(),
-      // home: const InfoScreen(),
-      // home: const SearchScreen(),
-      // home: const SettingsScreen(),
-      // home: const TrashScreen(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoadingScreen(),
+        '/home': (context) => const NotesListScreen(),
+        '/editor': (context) => const NoteDetailScreen(),
+        '/settings/info': (context) => const InfoScreen(),
+        '/search': (context) => const SearchScreen(),
+        '/settings': (context) => const SettingsScreen(),
+        '/trash': (context) => const TrashScreen(),
+      },
     );
   }
 }

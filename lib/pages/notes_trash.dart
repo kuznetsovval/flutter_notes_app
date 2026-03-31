@@ -38,7 +38,9 @@ class _TrashScreenState extends State<TrashScreen> {
           padding: const EdgeInsets.fromLTRB(22.0, 51.0, 25.0, 24.0),
           child: Row(
             children: [
-              _buildTopButton(Icons.arrow_back_ios_new),
+              _buildTopButton(Icons.arrow_back_ios_new, () {
+                Navigator.pop(context);
+              }),
               const SizedBox(width: 16),
               const Text(
                 'Trash',
@@ -160,7 +162,7 @@ class _TrashScreenState extends State<TrashScreen> {
     );
   }
 
-  Widget _buildTopButton(IconData icon) {
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
     return Container(
       width: 48,
       height: 48,
@@ -170,7 +172,7 @@ class _TrashScreenState extends State<TrashScreen> {
       ),
       child: IconButton(
         icon: Icon(icon, color: Colors.white, size: 24),
-        onPressed: () {},
+        onPressed: onPressed,
       ),
     );
   }

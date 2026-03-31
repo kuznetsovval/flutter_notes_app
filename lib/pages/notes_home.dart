@@ -54,11 +54,17 @@ class _NotesListScreenState extends State<NotesListScreen> {
               ),
               Row(
                 children: [
-                  _buildTopButton(Icons.search),
+                  _buildTopButton(Icons.search, () {
+                    Navigator.pushNamed(context, '/search');
+                  }),
                   const SizedBox(width: 12),
-                  _buildTopButton(Icons.delete_sweep),
+                  _buildTopButton(Icons.delete_sweep, () {
+                    Navigator.pushNamed(context, '/trash');
+                  }),
                   const SizedBox(width: 12),
-                  _buildTopButton(Icons.settings_outlined),
+                  _buildTopButton(Icons.settings_outlined, () {
+                    Navigator.pushNamed(context, '/settings');
+                  }),
                 ],
               ),
             ],
@@ -71,20 +77,26 @@ class _NotesListScreenState extends State<NotesListScreen> {
             separatorBuilder: (context, index) => const SizedBox(height: 25),
             itemBuilder: (context, index) {
               final note = notes[index];
-              return Container(
-                padding: const EdgeInsets.all(24.0),
-                decoration: BoxDecoration(
-                  color: note.backgroundColor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  note.title,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontFamily: 'Nunito',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                    height: 1.3,
+              return InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () {
+                  Navigator.pushNamed(context, '/editor');
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(24.0),
+                  decoration: BoxDecoration(
+                    color: note.backgroundColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    note.title,
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontFamily: 'Nunito',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                      height: 1.3,
+                    ),
                   ),
                 ),
               );
@@ -124,7 +136,9 @@ class _NotesListScreenState extends State<NotesListScreen> {
                   ],
                 ),
                 child: FloatingActionButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/editor');
+                  },
                   backgroundColor: const Color(0xFF252525),
                   elevation: 0,
                   shape: const CircleBorder(),
@@ -142,7 +156,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
     );
   }
 
-  Widget _buildTopButton(IconData icon) {
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
     return Container(
       width: 48,
       height: 48,
@@ -152,7 +166,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
       ),
       child: IconButton(
         icon: Icon(icon, color: Colors.white),
-        onPressed: () {},
+        onPressed: onPressed,
       ),
     );
   }

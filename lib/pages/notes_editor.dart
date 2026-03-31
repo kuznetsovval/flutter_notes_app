@@ -27,12 +27,14 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildTopButton(Icons.arrow_back_ios_new),
+              _buildTopButton(Icons.arrow_back_ios_new, () {
+                Navigator.pop(context);
+              }),
               Row(
                 children: [
-                  _buildTopButton(Icons.visibility_outlined),
+                  _buildTopButton(Icons.visibility_outlined, () {}),
                   const SizedBox(width: 12),
-                  _buildTopButton(Icons.save_outlined),
+                  _buildTopButton(Icons.save_outlined, () {}),
                 ],
               ),
             ],
@@ -97,7 +99,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     );
   }
 
-  Widget _buildTopButton(IconData icon) {
+  Widget _buildTopButton(IconData icon, VoidCallback onPressed) {
     return Container(
       width: 48,
       height: 48,
@@ -111,7 +113,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
           color: Colors.white,
           size: 24,
         ),
-        onPressed: () {},
+        onPressed: onPressed,
       ),
     );
   }
